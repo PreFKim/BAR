@@ -84,6 +84,9 @@
   .core { border: 2px solid var(--accent); border-radius: 12px; padding: 14px 22px; margin: 24px 0; background: #fff; text-align: center; }
   .core p { margin: 6px 0; font-size: 15.5px; color: var(--ink-2); line-height: 1.55; }
   .core .eq { font-size: 21px; margin: 6px auto; }
+  .core-points { text-align: left; margin: 10px auto 4px; padding-left: 1.2em; max-width: 680px; font-size: 15.5px; color: var(--ink-2); line-height: 1.55; }
+  .core-points li { margin: 0 0 4px; }
+  .core-points b { color: var(--ink); }
   .core .gist { color: var(--accent); font-weight: 700; font-size: 16.5px; }
 
   /* ---------- tables ---------- */
@@ -193,7 +196,11 @@
       <div class="eq">\[ \arccos e_k(E_i, E_j) \;\approx\; \arccos m_k(v_i, v_j) \]</div>
       <p>where \(E\) is the bone-wise embedding and \(v\) the 3D bone vectors. Embeddings are L2-normalized, so \(e_k\) is the inner product of the two bone-\(k\) embeddings.</p>
       <p class="gist">Similarity becomes one inner product, however costly \(m\) is.</p>
-      <p>For a Procrustes-aligned metric, retrieval on CPU takes 0.088 µs per key instead of 1.455 µs, at a cost in angular accuracy.</p>
+      <ul class="core-points">
+        <li><b>Fast.</b> For a Procrustes-aligned metric, retrieval on CPU takes 0.088 µs per key instead of 1.455 µs.</li>
+        <li><b>ANN-ready.</b> Fixed embeddings fit standard nearest-neighbor indexes, which pair-aligned metrics cannot use.</li>
+        <li><b>Trade-off.</b> Some angular accuracy is lost, more for pair-aligned metrics.</li>
+      </ul>
     </div>
 
     <h3>Angular Regression Loss</h3>
@@ -207,7 +214,7 @@
     <h3>Mean Angular Similarity Error (MASE)</h3>
     <div class="eq">\[ \mathrm{MASE} = \frac{1}{T^2K} \sum_{i=1}^{T} \sum_{j=1}^{T} \sum_{k=1}^{K} \Big| \arccos\big(e_k(E^x_i, E^y_j)\big) - \arccos\big(m_k(v_i, v_j)\big) \Big| \times \frac{180}{\pi} \]</div>
     <p>where \(T\) is the number of test samples, and \(x, y \in \{I, P\}\) give II-, IP- and PP-MASE.</p>
-    <p>We propose MASE to evaluate a continuous similarity. It measures, in degrees, how far the predicted similarity is from the ground-truth similarity given by the target metric <i>m</i>, averaged over all test pairs and bones. Retrieval metrics treat a 5° error and a 10° error the same; MASE does not.</p>
+    <p>Discrete metrics such as Recall@K only count hits and misses, not how accurate a similarity is. We propose MASE to evaluate a continuous similarity. It measures, in degrees, how far the predicted similarity is from the ground-truth similarity given by the target metric <i>m</i>, averaged over all test pairs and bones.</p>
     <p>II-MASE compares two images, and IP-MASE compares an image with a 3D pose. 3D HPE pipelines are scored the same way, from the bone vectors of their predicted 3D poses.</p>
     <p>Across these pipelines, under the default cosine metric, MASE correlates strongly with MPJPE (r = 0.977 for II, 0.955 for IP) and even more strongly with the Mean Angular Error, the average angle between predicted and ground-truth bone vectors (r = 0.996 and 0.998, below). For our models, whose bone directions are reconstructed from the embeddings, the points lie on the Mean Angular Error line but fall off the MPJPE line, since MPJPE also penalizes the body scale we discard.</p>
     <figure class="framed">
@@ -297,7 +304,7 @@
     <h2>Video</h2>
     <!-- TODO: replace the placeholder with the YouTube embed, e.g.
          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="BAR WACV 2027 video" allowfullscreen></iframe> -->
-    <div class="video narrow">5-minute video will be added here</div>
+    <div class="video narrow">4-minute video will be added here</div>
   </section>
 
   <section id="bibtex">
