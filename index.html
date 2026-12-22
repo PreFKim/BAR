@@ -58,6 +58,21 @@
   .btn svg { width: 18px; height: 18px; fill: currentColor; }
   .btn.pending { background: var(--soft); color: var(--ink-3); pointer-events: none; }
 
+  /* ---------- sticky link bar (appears once the header buttons scroll away) ---------- */
+  .linkbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(255,255,255,.94);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    transform: translateY(-100%); transition: transform .2s ease; }
+  .linkbar.show { transform: none; }
+  .linkbar .buttons { margin: 0; padding: 10px 20px; gap: 8px; }
+  .linkbar .btn { padding: 7px 16px; font-size: 14px; }
+  .linkbar .btn svg { width: 16px; height: 16px; }
+  section[id] { scroll-margin-top: 70px; }
+  @media (max-width: 560px) {
+    .linkbar .buttons { flex-wrap: nowrap; gap: 6px; padding: 8px 8px; }
+    .linkbar .btn { padding: 6px 10px; font-size: 13px; gap: 0; }
+    .linkbar .btn svg { display: none; }
+  }
+
   /* ---------- teaser ---------- */
   .teaser { margin: 8px 0 0; }
   .takehome { text-align: center; font-size: clamp(20px, 2.8vw, 26px); font-weight: 700; line-height: 1.35; margin: 0 auto 22px; max-width: 780px; letter-spacing: -.01em; }
@@ -332,6 +347,23 @@
     var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
   });
+</script>
+<script>
+  (function () {
+    var nav = document.querySelector("header .buttons");
+    if (!nav || !("IntersectionObserver" in window)) return;
+    var bar = document.createElement("div");
+    bar.className = "linkbar"; bar.setAttribute("aria-hidden", "true");
+    var copy = nav.cloneNode(true); copy.removeAttribute("aria-label");
+    copy.querySelectorAll("a").forEach(function (a) { a.tabIndex = -1; });
+    bar.appendChild(copy); document.body.appendChild(bar);
+    new IntersectionObserver(function (e) {
+      var show = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+      bar.classList.toggle("show", show);
+      bar.setAttribute("aria-hidden", show ? "false" : "true");
+      copy.querySelectorAll("a").forEach(function (a) { a.tabIndex = show ? 0 : -1; });
+    }).observe(nav);
+  })();
 </script>
 </body>
 </html>
