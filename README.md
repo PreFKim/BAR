@@ -1,4 +1,4 @@
-# BAR: End-to-End Framework for Human Pose Similarity via Bone-wise Angular Regression [WACV 2027 · Algorithms Track]
+# BAR: End-to-End Framework for Human Pose Similarity via Bone-wise Angular Regression [WACV 2027, Algorithms Track]
 
 [Project page](https://prefkim.github.io/BAR/)
 
