@@ -121,7 +121,7 @@
   .more-body p { font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
   .more-body.recon { display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start; padding-top: 14px; }
   .more-body.recon figure { margin: 0; }
-  .more-body.recon img { width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; box-sizing: border-box; }
+  .more-body.recon img { width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; box-sizing: border-box; }
   .more-body.recon figcaption { font-size: 13px; margin-top: 6px; }
   .more-body.recon p:first-child { margin-top: 0; }
   @media (max-width: 640px) { .more-body.recon { grid-template-columns: 1fr; } .more-body.recon figure { max-width: 270px; margin: 0 auto; } }
@@ -288,14 +288,14 @@
     <h3>Qualitative results</h3>
     <h4 class="tcap">Human3.6M and MPI-INF-3DHP</h4>
     <figure class="framed">
-      <img src="static/img/fig6_qual.jpg" alt="Qualitative results on Human3.6M and MPI-INF-3DHP: input image, top-1 retrieval, attention map with predicted 2D pose, 3D ground truth, our reconstructed 3D pose and a baseline 3D pose." loading="lazy">
+      <img src="static/img/fig6_qual.jpg" width="2000" height="1599" alt="Qualitative results on Human3.6M and MPI-INF-3DHP: input image, top-1 retrieval, attention map with predicted 2D pose, 3D ground truth, our reconstructed 3D pose and a baseline 3D pose." loading="lazy">
       <figcaption>From left to right, the columns show the input image, top-1 retrieval, overall attention map (white overlay) with the 2D pose used by VideoPose3D, 3D ground truth, our reconstructed 3D pose, and ContextAware-PoseFormer (top) / HGMamba (bottom). Blue and red dots/lines mark the left and remaining body parts, respectively.</figcaption>
     </figure>
     <details class="more" id="recon">
       <summary>How our 3D pose is reconstructed from the embeddings</summary>
       <div class="more-body recon">
         <figure>
-          <img src="static/img/recon.png" alt="Three known bone vectors (red) and the estimated bone direction (blue, dashed), with the angles theta 1 to 3 between them." loading="lazy">
+          <img src="static/img/recon.png" width="700" height="893" alt="Three known bone vectors (red) and the estimated bone direction (blue, dashed), with the angles theta 1 to 3 between them." loading="lazy">
           <figcaption>Known vectors \(A, B, C\) (red) and the estimated direction \(t\) (blue). Supp. Fig. 1.</figcaption>
         </figure>
         <div>
